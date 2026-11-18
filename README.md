@@ -1,55 +1,38 @@
-def cups_to_grams(cups, ingredients):
-    conversion_rates = {
-        "flour": 120, # 1 cup = 120g for flour
-        "sugar": 200, 
-        "butter": 230,
-        "milk": 240,
-        }
+# Create & Open file in write mode
 
-    if ingredients in conversion_rates:
-        grams = cups * conversion_rates[ingredients]
-        return grams
-    else:
-        return "conversion rate for this ingredient is not available."
+file = open("example.txt", "w")
 
-# Convert tablespoons to teaspoons
-def tablespoons_to_teaspoons(tablespoons):
-    return tablespoons * 3
+# Write to the file
 
-# Convert grams to cups
-def grams_to_cups(grams, ingredients):
-    conversion_rates = {
-        "flour": 120, # 1 cup = 120g for flour
-        "sugar": 200,
-        "butter": 230,
-        "milk": 240,
-        }
+file.write("Hello, Manuel\n")
+file.write("This is a sample file\n")
+file.write("how r u")
 
-    if ingredients in conversion_rates:
-        cups = grams / conversion_rates[ingredients]
-        return cups
-    else:
-        return "conversion rate for this ingredient is not available."
+# Close the file
 
-# Main Program
-def recipe_converter():
+file.close()
 
-    while True:
-        print("\nRecipe Converter App\n")
-        print("1. Convert cups to grams")
-        print("2. Convert tablespoons to teaspoons")
-        print("3. Convert grams to cups")
-        print("4. Exit")
+# Open file in read mode
 
-        choice = input("Choose an option(1-4):")
+file = open("example.txt", "r")
 
-        if choice =="1":
-            cups = float(input("Enter the number of cups"))
-            ingredient = input("Enter the ingredient (flour, sugar, butter):").strip().lower()
-            result = cups_to_grams(cups, ingredient)
-            print(f"Result: {result} grams")
+# Read the entire content of the file
 
-        elif choice == "2":
-            tablespoons = float(input("Enter the number of tablespoons:"))
-            result = tablespoons_to_teaspoons(tablespoons) 
+content = file.read()
+print("File Content:\n" + content)
+file.close()
+
+# Appending to a File
+
+file = open("example.txt", "a")
+file.write("\nThis line was appended!")
+file.close()
+
+file = open("example.txt", "r")
+
+# Read the entire content of the file
+
+content = file.read()
+print("File Content:\n" + content)
+file.close()oons) 
             print("Result: {result} teaspoons")    
