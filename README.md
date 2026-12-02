@@ -1,38 +1,21 @@
-# Create & Open file in write mode
+## Writing using 'with'
+'''
+"The statement ensures that
+ files are properly closed
+ even if an eror occurs"
+'''
 
-file = open("example.txt", "w")
+with open("data.txt","w") as file:
+    file.write("Hello Manuel")
 
-# Write to the file
+# appending to a file
 
-file.write("Hello, Manuel\n")
-file.write("This is a sample file\n")
-file.write("how r u")
+with open("data.txt","a") as file:
+    file.write("You are an IDIOT")
 
-# Close the file
+# Reafing using 'with' statment
 
-file.close()
-
-# Open file in read mode
-
-file = open("example.txt", "r")
-
-# Read the entire content of the file
-
-content = file.read()
-print("File Content:\n" + content)
-file.close()
-
-# Appending to a File
-
-file = open("example.txt", "a")
-file.write("\nThis line was appended!")
-file.close()
-
-file = open("example.txt", "r")
-
-# Read the entire content of the file
-
-content = file.read()
-print("File Content:\n" + content)
+with open("data.txt","r") as file:
+    print(file.read())
 file.close()oons) 
             print("Result: {result} teaspoons")    
